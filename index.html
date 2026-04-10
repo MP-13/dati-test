@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DATI - 大 A 理财人格测试</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    .welcome {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .welcome h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .welcome p {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .highlight {
+      color: #667eea;
+      font-weight: bold;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .quiz {
+      display: none;
+      padding: 40px;
+    }
+
+    .progress {
+      margin-bottom: 30px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s;
+    }
+
+    .progress-text {
+      text-align: center;
+      margin-top: 10px;
+      color: #999;
+      font-size: 14px;
+    }
+
+    .question {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .option {
+      padding: 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 16px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .option:hover {
+      border-color: #667eea;
+      background: #f5f5ff;
+    }
+
+    .option.selected {
+      border-color: #667eea;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .result {
+      display: none;
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .result-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .result-code {
+      font-size: 48px;
+      font-weight: bold;
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+
+    .result-name {
+      font-size: 28px;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .result-quote {
+      background: #f5f5ff;
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 18px;
+      color: #666;
+      font-style: italic;
+      margin-bottom: 30px;
+    }
+
+    .result-desc {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    
+
+    .share-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.2s;
+    }
+
+    .share-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .restart-btn {
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+      padding: 15px 40px;
+      font-size: 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.2s;
+    }
+
+    .restart-btn:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    .text-link-container {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .text-link {
+      color: #667eea;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-block;
+      transition: opacity 0.2s;
+      padding: 10px 20px;
+    }
+
+    .text-link:hover {
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      .welcome {
+        padding: 40px 20px;
+      }
+      .welcome h1 {
+        font-size: 24px;
+      }
+      .quiz {
+        padding: 30px 20px;
+      }
+      .result {
+        padding: 40px 20px;
+      }
+      .result-code {
+        font-size: 36px;
+      }
+      .result-name {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="welcome" id="welcome">
+      <h1>🎯 DATI（大 A 理财人格测试）</h1>
+      <p>
+        10 道题，测测你在大 A 是哪种<span class="highlight">人格</span><br>
+        是<span class="highlight">韭菜</span>？<span class="highlight">接盘侠</span>？还是<span class="highlight">梭哈 King</span>？<br>
+        <br>
+        ⏱️ 耗时 3 分钟 | 🎭 14 种人格 | 😂 超有梗
+      </p>
+      <button class="btn" onclick="startQuiz()">开始测试</button>
+    </div>
+
+    <div class="quiz" id="quiz">
+      <div class="progress">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">第 1 题 / 共 10 题</div>
+      </div>
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+    </div>
+
+    <div class="result" id="result">
+      <div class="result-icon" id="resultIcon">🟢</div>
+      <div class="result-code" id="resultCode">GREEN</div>
+      <div class="result-name" id="resultName">韭菜</div>
+      <div class="result-quote" id="resultQuote">"今天又是绿的一天~"</div>
+      <div class="result-desc" id="resultDesc"></div>
+      <button class="share-btn" onclick="shareResult()">📤 分享结果</button>
+      <button class="restart-btn" onclick="restart()">🔄 再测一次</button>
+      <div class="text-link-container">
+        <div class="text-link" onclick="showAllPersonalities()">查看全部人格 <span style="position: relative; top: 2px;">→</span></div>
+      </div>
+    </div>
+
+    <!-- 全部人格列表页 -->
+    <div class="result" id="allPersonalities">
+      <h2 style="font-size: 24px; color: #333; margin-bottom: 30px;">🎭 14 种大 A 人格</h2>
+      <div id="personalitiesList" style="text-align: left;"></div>
+      <button class="share-btn" onclick="backToResult()" style="margin-top: 20px;">🔙 返回结果</button>
+    </div>
+  </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "一开盘，持仓基金全线飘绿，你点开账户时内心 OS 是？",
+        options: [
+          { text: "唉，今天又是绿的一天～习惯就好", scores: { GREEN: 1 } },
+          { text: "小波动而已，没事，长期持有", scores: { JUMP: 1 } },
+          { text: "肯定是主力在洗盘，再跌我就上车", scores: { DREAM: 1 } },
+          { text: "赶紧去看大 V 持仓，大佬都买了我就稳", scores: { COPY: 1 } }
+        ]
+      },
+      {
+        q: "套了很久的基金终于回本还小赚一点，你会？",
+        options: [
+          { text: "果断清仓：回本就跑，这游戏太难玩", scores: { RUNNER: 1 } },
+          { text: "卖大半留一点：我跑了但没完全跑", scores: { GHOST: 1 } },
+          { text: "继续拿着不动：这点收益算啥，干就完了", scores: { HOLD: 1 } },
+          { text: "立刻换赛道：不恋战，下一个热点更香", scores: { ROLL: 1 } }
+        ]
+      },
+      {
+        q: "全网狂吹某主题基金，群里全在晒收益，你会？",
+        options: [
+          { text: "直接梭哈满上：要么 0 要么 1，一把干完", scores: { ALLIN: 1 } },
+          { text: "冷静观望：我一卖它就涨，魔咒懂的都懂", scores: { SMART: 1 } },
+          { text: "完全无视：交易密码早忘了，爱咋咋地", scores: { FISH: 1 } },
+          { text: "淡定拿着：我相信国运，时间会给答案", scores: { FAITH: 1 } }
+        ]
+      },
+      {
+        q: "手里基金冲到阶段高位，开始震荡，你怎么操作？",
+        options: [
+          { text: "果断卖出：我不是卖飞，我是精准逃顶", scores: { TOP: 1 } },
+          { text: "死拿不动：待大 A 如初恋，怎么跌都不走", scores: { LOYAL: 1 } },
+          { text: "越跌越买：跌了就是机会，越跌越加", scores: { JUMP: 1 } },
+          { text: "紧跟轮动：这次该轮到我吃肉，不踏空", scores: { ROLL: 1 } }
+        ]
+      },
+      {
+        q: "刚卖出基金，它立刻大涨，你的真实反应？",
+        options: [
+          { text: "无奈苦笑：服了，我卖就开始涨", scores: { SMART: 1 } },
+          { text: "毫无波澜：落袋为安，不后悔", scores: { TOP: 1 } },
+          { text: "自我安慰：主力就差我这一点点筹码", scores: { DREAM: 1 } },
+          { text: "反手追进：绝不踏空，赶紧接回来", scores: { RUNNER: 1 } }
+        ]
+      },
+      {
+        q: "基金被套 20%+，看一眼都心疼，你会？",
+        options: [
+          { text: "直接摆烂：绿任它绿，我自躺平不动", scores: { FISH: 1 } },
+          { text: "坚守信仰：国运向上，迟早会回来", scores: { FAITH: 1 } },
+          { text: "加仓硬扛：看好就干，死多头永不认输", scores: { HOLD: 1 } },
+          { text: "割肉换基：及时止损，不跟烂板块耗", scores: { ROLL: 1 } }
+        ]
+      },
+      {
+        q: "你买基金最常参考的是？",
+        options: [
+          { text: "大 V 推荐作业：大佬买啥我抄啥", scores: { COPY: 1 } },
+          { text: "看趋势择时：低吸高抛，不恋战不踏空", scores: { TOP: 1 } },
+          { text: "靠感觉脑补：主力在演戏，我能看透", scores: { DREAM: 1 } },
+          { text: "闭眼买入：买完就放，长期不管", scores: { LOYAL: 1 } }
+        ]
+      },
+      {
+        q: "市场全线暴跌，恐慌刷屏，你此刻状态是？",
+        options: [
+          { text: "彻底佛系：密码忘了，涨跌与我无关", scores: { FISH: 1 } },
+          { text: "默默坚守：大 A 不倒，我就不走", scores: { LOYAL: 1 } },
+          { text: "疯狂抄底：别人恐惧我贪婪", scores: { JUMP: 1 } },
+          { text: "空仓看戏：不接飞刀，不被套也不踏空", scores: { TOP: 1 } }
+        ]
+      },
+      {
+        q: "板块轮动飞快，今天科技明天周期，你会？",
+        options: [
+          { text: "全程紧跟：热点在哪我去哪，绝不踏空", scores: { ROLL: 1 } },
+          { text: "半仓滚动：赚了就撤，不恋战", scores: { GHOST: 1 } },
+          { text: "死守一只：咬定青山不放松", scores: { HOLD: 1 } },
+          { text: "彻底躺平：懒得动，随便轮", scores: { FISH: 1 } }
+        ]
+      },
+      {
+        q: "你的基金投资心法总结是？",
+        options: [
+          { text: "严格止盈：到点就卖，纪律第一", scores: { TOP: 1 } },
+          { text: "留底观察：跑一半留一半，进退自如", scores: { GHOST: 1 } },
+          { text: "长期信仰：相信国运，长期为王", scores: { FAITH: 1 } },
+          { text: "快进快出：不恋战、不踏空，赚了就走", scores: { ROLL: 1 } }
+        ]
+      }
+    ];
+
+    const personalities = {
+      GREEN: {
+        name: '韭菜',
+        icon: '🟢',
+        quote: '"今天又是绿的一天~"',
+        desc: '基金圈天选冤种，反向指标界的顶流，别人买啥你必买啥，别人赚麻你必亏麻。涨的时候永远慢半拍，跌的时候比谁都积极，每天打开账户先给自己磕一个，主打一个"人菜瘾大，绿得心安"，亏得明明白白，惨得坦坦荡荡，韭菜本菜没跑了。',
+        advice: '设置止损线，学会认输。定投指数基金，分散风险。',
+        ratio: '30%'
+      },
+      JUMP: {
+        name: '接盘侠',
+        icon: '🚙',
+        quote: '"没事，长期持有"',
+        desc: '热点退潮时的显眼包，别人跑路你冲进场，别人止盈你抄山顶，主打一个"接盘我最行，站岗我第一"。嘴里喊着"长期持有"，实则是自我 PUA 的顶级选手，接的不是基金，是别人甩出来的垃圾，亏到哭都嘴硬，主打一个"自欺欺人，永不认输"。',
+        advice: '等待回调，不追涨。设定买入价格区间，严格执行。',
+        ratio: '25%'
+      },
+      DREAM: {
+        name: '主力妄想者',
+        icon: '💭',
+        quote: '"再洗盘我就上车"',
+        desc: '脑子自带 CPU，主打一个"主力眼里只有我"的臆想症患者。基金跌了=主力洗盘，基金横盘=主力吸筹，基金涨了=主力要带我飞，脑补一出主力为你量身定制的大戏，殊不知你那点仓位，连主力的手续费都不够，纯属自我感动式加戏。',
+        advice: '放弃预测主力，关注基本面。指数基金定投，不猜顶底。',
+        ratio: '15%'
+      },
+      LOYAL: {
+        name: '大 A 守望者',
+        icon: '🛡️',
+        quote: '"待大 A 如初恋"',
+        desc: '大 A 的终极舔狗，被虐千百遍，还能凑上去说"再爱我一次"。基金被套 30%+，别人都割肉跑路，你偏要坚守，美其名曰"不离不弃"，实则是套牢套得没脾气，只能硬撑着嘴硬，主打一个"恋爱脑上身，亏死不回头"。',
+        advice: '适当分散，配置一些海外资产。股债平衡，降低单一市场风险。',
+        ratio: '10%'
+      },
+      ALLIN: {
+        name: '梭哈 King',
+        icon: '♠️',
+        quote: '"要么 0 要么 1"',
+        desc: '基金圈的赌狗本狗，没有仓位管理，只有赌徒心态，主打一个"要么暴富，要么破产"。一把梭哈 all in，赢了就吹自己是股神，输了就关灯吃面、骂街甩锅，心脏比谁都大，运气比谁都烂，纯属拿本金开玩笑，菜还敢赌。',
+        advice: '设置仓位上限，分批建仓。最多 7 成仓位，留 3 成现金。',
+        ratio: '8%'
+      },
+      TOP: {
+        name: '幻想逃顶者',
+        icon: '🎯',
+        quote: '"我不是卖飞"',
+        desc: '嘴硬界的扛把子，嘴比城墙还厚，脸皮比鞋底还硬。卖早了叫"精准逃顶"，卖晚了叫"及时止盈"，卖完就暴涨，还能嘴硬说"我不是卖飞，是落袋为安"，赚了是自己牛逼，亏了是市场针对你，主打一个"自我 PUA，永不认错"。',
+        advice: '设定止盈规则，不凭感觉操作。分批止盈，减少后悔。',
+        ratio: '12%'
+      },
+      COPY: {
+        name: '抄作业侠',
+        icon: '📋',
+        quote: '"大 V 都买了"',
+        desc: '基金投资零脑子，主打一个"大 V 喂饭我就吃"，自己连基金是什么、投的啥都不知道，全靠跟风抄作业。大 V 晒持仓就疯冲，大 V 说加仓就梭哈，大 V 跑路就割肉，亏了就骂大 V 坑人，赚了就夸自己眼光好，纯纯的韭菜预备役，没救了。',
+        advice: '建立自己的判断体系，不盲目跟单。跟投指数基金，不跟人。',
+        ratio: '20%'
+      },
+      SMART: {
+        name: '聪明钱',
+        icon: '🧠',
+        quote: '"我卖就开始涨"',
+        desc: '自带反向魔咒的天选衰仔，买啥啥跌，卖啥啥涨，精准踩中每一个反向节点，主打一个"与盈利绝缘"。别人赚钱你观望，别人套牢你离场，明明觉得自己思路贼对，结果每次都被市场反手拿捏，越操作越亏，越亏越不服，纯属聪明反被聪明误，菜得一批。',
+        advice: '反着自己来，或者干脆不买。定投，减少主观判断。',
+        ratio: '15%'
+      },
+      FISH: {
+        name: '咸鱼躺平',
+        icon: '🐟',
+        quote: '"密码忘了"',
+        desc: '基金圈的摆烂天花板，买完基金就卸载软件，美其名曰"长期投资"，实则是不敢看账户、怕被气死。密码忘了是借口，躺平摆烂是本质，哪怕基金翻倍或腰斩，也能做到心如止水，主打一个"眼不见心不烦，亏死也不管"，纯属来基金圈当分母的。',
+        advice: '其实你的策略最好——长期持有 + 忘记账户。偶尔看看就行。',
+        ratio: '10%'
+      },
+      GHOST: {
+        name: '幽灵仓位',
+        icon: '👻',
+        quote: '"我跑了但没完全跑"',
+        desc: '主打一个"又菜又怂，进退两难"，既想落袋为安，又怕踏空暴涨，卖一半留一半，活成了基金圈的幽灵。涨了后悔卖少了，拍大腿骂自己傻；跌了庆幸卖多了，自我安慰运气好，每天在纠结中内耗，永远做不到干脆利落，怂得明明白白。',
+        advice: '明确策略，要么坚定信念，要么果断离场。设定清晰的进出场规则。',
+        ratio: '12%'
+      },
+      ROLL: {
+        name: '轮动王',
+        icon: '🔄',
+        quote: '"这次轮到我了"',
+        desc: '板块轮动的狂热跟风狗，别人深耕一个板块赚大钱，你在十个板块跳来跳去瞎忙活。总觉得"这次该轮到我吃肉了"，结果每次都踏空主升浪，追在高点、套在山顶，轮动永不停止，亏损永不缺席，主打一个"瞎忙活一场，亏得底朝天"。',
+        advice: '减少轮动频率，长期持有。选择均衡型基金，让基金经理帮你轮动。',
+        ratio: '20%'
+      },
+      FAITH: {
+        name: '信仰充值者',
+        icon: '🙏',
+        quote: '"我相信国运"',
+        desc: '基金投资全靠画饼，自己骗自己，不管市场跌得多惨，只要一句"我相信国运"，就能原地自我洗脑、满血复活。被套了不慌，跌惨了不急，总觉得"国运在，基金就一定会涨"，纯属靠信仰硬撑，理性全靠边站，亏到哭都还在自我安慰。',
+        advice: '信仰可以有，但要设置止损。小仓位追信仰，大仓位求稳健。',
+        ratio: '12%'
+      },
+      HOLD: {
+        name: '死多头',
+        icon: '🐂',
+        quote: '"干就完了"',
+        desc: '基金圈的铁头傻子，不管行情好不好，永远满仓死拿，坚信"只要不卖就不算亏"。涨了加仓，跌了也加仓，越套越补，越补越套，主打一个"硬扛到底，不认怂、不认输"，哪怕亏得底朝天，也嘴硬说"迟早会涨"，纯属自欺欺人，没救了。',
+        advice: '适当止盈，落袋为安。长期持有 + 动态止盈。',
+        ratio: '10%'
+      },
+      RUNNER: {
+        name: '回本就跑',
+        icon: '🏃',
+        quote: '"这是什么游戏，每次打开都亏钱"',
+        desc: '基金圈的逃兵本兵，被市场虐怕了，主打一个"保本就撤，绝不贪心"，怂得一批。只要基金回本，哪怕只赚 1 块钱，也会立刻清仓跑路，生怕再亏回去，每次打开账户都要吐槽"这是什么赔钱游戏"，纯属来基金圈体验亏钱的，赚一点就跑，永远吃不到大肉。',
+        advice: '设置阶梯止盈，不一次性卖光。回本后保留 50% 仓位，让利润奔跑。',
+        ratio: '25%'
+      }
+    };
+
+    let currentQuestion = 0;
+    let scores = {};
+    Object.keys(personalities).forEach(key => scores[key] = 0);
+
+    function startQuiz() {
+      document.getElementById('welcome').style.display = 'none';
+      document.getElementById('quiz').style.display = 'block';
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById('question').textContent = `${currentQuestion + 1}. ${q.q}`;
+      const optionsDiv = document.getElementById('options');
+      optionsDiv.innerHTML = '';
+      q.options.forEach((opt, index) => {
+        const div = document.createElement('div');
+        div.className = 'option';
+        div.textContent = ['A', 'B', 'C', 'D'][index] + '. ' + opt.text;
+        div.onclick = () => selectOption(opt.scores);
+        optionsDiv.appendChild(div);
+      });
+      const progress = (currentQuestion + 1) / questions.length * 100;
+      document.getElementById('progressFill').style.width = progress + '%';
+      document.getElementById('progressText').textContent = `第 ${currentQuestion + 1} 题 / 共 ${questions.length} 题`;
+    }
+
+    function selectOption(scoresToAdd) {
+      Object.entries(scoresToAdd).forEach(([key, value]) => scores[key] += value);
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        setTimeout(() => showQuestion(), 200);
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      let maxScore = 0;
+      let maxKeys = [];
+      Object.entries(scores).forEach(([key, value]) => {
+        if (value > maxScore) { maxScore = value; maxKeys = [key]; }
+        else if (value === maxScore) { maxKeys.push(key); }
+      });
+      const ratioOrder = ['GREEN', 'JUMP', 'COPY', 'ROLL', 'DREAM', 'SMART', 'GHOST', 'FAITH', 'TOP', 'FISH', 'LOYAL', 'HOLD', 'RUNNER', 'ALLIN'];
+      maxKeys.sort((a, b) => ratioOrder.indexOf(a) - ratioOrder.indexOf(b));
+      const resultKey = maxKeys[0];
+      const result = personalities[resultKey];
+      document.getElementById('quiz').style.display = 'none';
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('resultIcon').textContent = result.icon;
+      document.getElementById('resultCode').textContent = resultKey;
+      document.getElementById('resultName').textContent = result.name;
+      document.getElementById('resultQuote').textContent = result.quote;
+      document.getElementById('resultDesc').textContent = result.desc;
+    }
+
+    function shareResult() {
+      const code = document.getElementById('resultCode').textContent;
+      const name = document.getElementById('resultName').textContent;
+      const text = `我在 DATI 大 A 理财人格测试中测出是【${code} ${name}】，快来测测你是哪种韭菜！`;
+      if (navigator.share) {
+        navigator.share({ title: 'DATI 大 A 理财人格测试', text: text, url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(text).then(() => alert('结果已复制！快去朋友圈分享吧~'));
+      }
+    }
+
+    function restart() {
+      currentQuestion = 0;
+      Object.keys(personalities).forEach(key => scores[key] = 0);
+      document.getElementById('result').style.display = 'none';
+      document.getElementById('welcome').style.display = 'block';
+    }
+
+    function showAllPersonalities() {
+      document.getElementById('result').style.display = 'none';
+      document.getElementById('allPersonalities').style.display = 'block';
+      const listDiv = document.getElementById('personalitiesList');
+      listDiv.innerHTML = '';
+      Object.entries(personalities).forEach(([code, data]) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '25px';
+        div.style.padding = '20px';
+        div.style.background = '#f9f9f9';
+        div.style.borderRadius = '12px';
+        div.innerHTML = `
+          <div style="font-size: 40px; margin-bottom: 10px;">${data.icon}</div>
+          <div style="font-size: 20px; font-weight: bold; color: #667eea; margin-bottom: 5px;">${code} ${data.name}</div>
+          <div style="font-size: 16px; color: #666; font-style: italic; margin-bottom: 15px;">${data.quote}</div>
+          <div style="font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 10px;">${data.desc}</div>
+          <div style="font-size: 14px; color: #667eea;"><strong>✅ 建议：</strong>${data.advice}</div>
+        `;
+        listDiv.appendChild(div);
+      });
+    }
+
+    function backToResult() {
+      document.getElementById('allPersonalities').style.display = 'none';
+      document.getElementById('result').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
